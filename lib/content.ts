@@ -49,40 +49,6 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export type Video = {
-  title: string;
-  duration: string;
-  views: string;
-};
-
-export const VIDEOS: Video[] = [
-  {
-    title: "I built an AI agent that runs my business",
-    duration: "18:24",
-    views: "142K",
-  },
-  {
-    title: "Next.js 15, explained in one real project",
-    duration: "32:10",
-    views: "98K",
-  },
-  {
-    title: "Automating a Shopify store end-to-end",
-    duration: "24:47",
-    views: "76K",
-  },
-  {
-    title: "The AI stack I'd use in 2026",
-    duration: "15:02",
-    views: "215K",
-  },
-  {
-    title: "$0 → $10k with digital products",
-    duration: "21:38",
-    views: "163K",
-  },
-];
-
 export type CaseStudy = {
   index: string;
   name: string;
@@ -123,6 +89,56 @@ export const CASE_STUDIES: CaseStudy[] = [
     description:
       "A full automation layer for an e-commerce operation — order routing, support triage, inventory alerts, and weekly reporting that writes itself.",
     stack: ["n8n", "Shopify", "Claude API", "Sheets"],
+  },
+  {
+    index: "04",
+    name: "FlacronAI",
+    category: "Insurance SaaS · Client work",
+    metric: "60 sec",
+    metricLabel: "to generate a carrier-compliant inspection report",
+    description:
+      "Built for Flacron Enterprises — a SaaS platform that automates insurance claim documentation. Adjusters upload damage photos and claim metadata and get a fully formatted, carrier-compliant inspection report back, powered by IBM WatsonX AI with GPT-4 Vision as fallback.",
+    stack: ["IBM WatsonX", "GPT-4 Vision", "Node.js", "React"],
+  },
+  {
+    index: "05",
+    name: "FlacronCV",
+    category: "Career Tech · Client work",
+    metric: "AI CV",
+    metricLabel: "ATS-optimized resumes and cover letters",
+    description:
+      "An AI-powered resume and cover letter builder that helps job seekers create ATS-optimized CVs, apply faster, and stand out to recruiters worldwide.",
+    stack: ["Next.js", "OpenAI", "TypeScript"],
+  },
+  {
+    index: "06",
+    name: "Being Tchitaka",
+    category: "Mobile App · Client work",
+    metric: "2 Apps",
+    metricLabel: "iOS and Android, with AI coaching built in",
+    description:
+      "A personal-growth mobile app — Flutter front end, Firebase backend, IBM watsonx.ai for real-time coaching, Stripe for subscriptions, and Calendly for 1-on-1 booking.",
+    stack: ["Flutter", "Firebase", "watsonx.ai", "Stripe"],
+  },
+  {
+    index: "07",
+    name: "AI Voice Receptionist",
+    category: "Voice AI · Client work",
+    metric: "24/7",
+    metricLabel: "answering inbound calls with a live AI voice agent",
+    description:
+      "Built for Flacron Enterprises — a voice AI receptionist that answers inbound calls, holds a real-time spoken conversation over the OpenAI Realtime API, and bridges the call through Twilio. Every conversation is logged, with a clean handoff to a human when the caller needs one.",
+    stack: ["Twilio", "OpenAI Realtime API", "WebSockets", "Node.js"],
+  },
+  {
+    index: "08",
+    name: "Dr. Yasir Hospital System",
+    category: "Healthcare SaaS · Client work",
+    metric: "6-in-1",
+    metricLabel: "dashboard, patients, appointments, billing, attendance, expenses",
+    description:
+      "A full hospital operations system built for Dr. Yasir's practice — patient records, appointment scheduling, billing, staff attendance and expense tracking, plus a built-in AI medical assistant, all in one dashboard.",
+    stack: ["JavaScript", "AI Assistant", "Vercel"],
   },
 ];
 
@@ -235,6 +251,36 @@ export const ABOUT = {
     { value: "40K+", label: "monthly users across projects" },
   ],
 };
+
+export type PressFeature = {
+  outlet: string;
+  headline: string;
+  image: string;
+  width: number;
+  height: number;
+  href: string;
+};
+
+export const PRESS: PressFeature[] = [
+  {
+    outlet: "Aspire Pakistan",
+    headline:
+      "A Young Full-Stack Developer, Tech Innovator Driving AI & Blockchain Excellence.",
+    image: "/press/aspire-pakistan-feature.jpg",
+    width: 1440,
+    height: 1734,
+    href: "https://www.aspirepakistan.pk",
+  },
+  {
+    outlet: "Pakistan Naama",
+    headline:
+      "A Young Full-Stack Developer, Tech Innovator Driving AI & Blockchain Excellence.",
+    image: "/press/pakistan-naama-feature.webp",
+    width: 480,
+    height: 567,
+    href: "https://pakistannaama.com",
+  },
+];
 
 export const SOCIALS = [
   { label: "Instagram", href: "https://www.instagram.com/whynot.kashan" },

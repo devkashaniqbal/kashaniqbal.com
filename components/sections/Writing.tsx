@@ -33,10 +33,10 @@ export default function Writing() {
             lede="No content calendar — I write when something ships, breaks, or teaches me something worth keeping."
           />
           <Link
-            href="/blog"
+            href="/writing"
             className="group mb-2 inline-flex items-center gap-2 text-[14px] font-medium text-ink-soft transition-colors hover:text-ink"
           >
-            All posts
+            All writing
             <span className="transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-0.5">
               ↗
             </span>
@@ -53,7 +53,7 @@ export default function Writing() {
               transition={{ duration: 0.75, ease: EASE, delay: i * 0.08 }}
             >
               <Link
-                href={`/blog/${post.slug}`}
+                href={`/writing/${post.slug}`}
                 className="group block border-t border-hairline py-7 last:border-b"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-3">

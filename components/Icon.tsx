@@ -157,6 +157,9 @@ export default function Icon({
     bolt: (
       <path d="M13 3 5 13.5h5.5L11 21l8-10.5h-5.5z" />
     ),
+    "arrow-up-right": (
+      <path d="M7 17 17 7M9 7h8v8" />
+    ),
     mail: (
       <>
         <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />

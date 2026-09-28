@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   const posts = getSortedPosts().map((post) => ({
-    url: `https://kashaniqbal.com/blog/${post.slug}`,
+    url: `https://kashaniqbal.com/writing/${post.slug}`,
     lastModified: new Date(post.date),
     changeFrequency: "monthly" as const,
     priority: 0.6,
@@ -26,10 +26,46 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ],
     },
     {
-      url: "https://kashaniqbal.com/blog",
+      url: "https://kashaniqbal.com/about",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: "https://kashaniqbal.com/services",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: "https://kashaniqbal.com/projects",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: "https://kashaniqbal.com/watch",
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: "https://kashaniqbal.com/demo",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: "https://kashaniqbal.com/writing",
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
+    },
+    {
+      url: "https://kashaniqbal.com/contact",
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.5,
     },
     ...posts,
   ];

@@ -16,6 +16,10 @@ type Command = {
 };
 
 function goTo(hash: string) {
+  if (window.location.pathname !== "/") {
+    window.location.assign(`/${hash}`);
+    return;
+  }
   scrollToTarget(hash);
 }
 
@@ -27,15 +31,14 @@ export default function CommandPalette() {
 
   const commands = useMemo<Command[]>(
     () => [
-      { group: "Navigate", label: "Home", run: () => scrollToTarget(0) },
-      { group: "Navigate", label: "About", keywords: "who is kashan", run: () => goTo("#about") },
+      { group: "Navigate", label: "Home", run: () => window.location.assign("/") },
+      { group: "Navigate", label: "About", keywords: "who is kashan", run: () => window.location.assign("/about") },
       { group: "Navigate", label: "Digital Products", keywords: "templates prompts", run: () => goTo("#products") },
-      { group: "Navigate", label: "Video Library", keywords: "youtube watch", run: () => goTo("#videos") },
-      { group: "Navigate", label: "Writing", keywords: "blog posts", run: () => window.location.assign("/blog") },
-      { group: "Navigate", label: "Projects & Case Studies", keywords: "work portfolio", run: () => goTo("#projects") },
+      { group: "Navigate", label: "Writing", keywords: "blog posts ebooks", run: () => window.location.assign("/writing") },
+      { group: "Navigate", label: "Projects & Case Studies", keywords: "work portfolio", run: () => window.location.assign("/projects") },
       { group: "Navigate", label: "Community & Newsletter", keywords: "subscribe sunday", run: () => goTo("#community") },
       { group: "Navigate", label: "FAQ", keywords: "questions", run: () => goTo("#faq") },
-      { group: "Navigate", label: "Contact", keywords: "consult book call", run: () => goTo("#contact") },
+      { group: "Navigate", label: "Contact", keywords: "consult book call", run: () => window.location.assign("/contact") },
       ...SOCIALS.map((s) => ({
         group: "Elsewhere",
         label: s.label,

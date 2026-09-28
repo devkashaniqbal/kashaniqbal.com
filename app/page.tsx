@@ -1,47 +1,59 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import FlyingRobot from "@/components/three/FlyingRobot";
-import ThreadCanvas from "@/components/ThreadCanvas";
-import { FAQS, PRODUCTS } from "@/lib/content";
-import WhyKashan from "@/components/sections/WhyKashan";
-import ProofBento from "@/components/sections/ProofBento";
-import Manifesto from "@/components/sections/Manifesto";
-import DigitalProducts from "@/components/sections/DigitalProducts";
-import Videos from "@/components/sections/Videos";
-import Writing from "@/components/sections/Writing";
-import CaseStudies from "@/components/sections/CaseStudies";
-import DarkAct from "@/components/sections/DarkAct";
-import Community from "@/components/sections/Community";
-import FAQ from "@/components/sections/FAQ";
-import FinalCTA from "@/components/sections/FinalCTA";
+import Latest from "@/components/sections/Latest";
+import {
+  PressStrip,
+  WorkPreview,
+  AboutTeaser,
+  FollowBand,
+  BookCTA,
+} from "@/components/sections/HomeSections";
+import { NewsletterCard } from "@/components/Newsletter";
 import Footer from "@/components/sections/Footer";
+import { FAQS, PRODUCTS, PRESS } from "@/lib/content";
+import { getSortedPosts } from "@/lib/blog";
+import { getVideos, getExternalPosts, type FeedItem } from "@/lib/feed";
 import { getGalleryImages } from "@/lib/gallery";
 
-export default function Home() {
+export const revalidate = 3600;
+
+export default async function Home() {
+  const [videos, external] = await Promise.all([
+    getVideos(6),
+    getExternalPosts(6),
+  ]);
+
+  const local: FeedItem[] = getSortedPosts().map((p) => ({
+    id: `site-${p.slug}`,
+    kind: "post",
+    platform: "kashaniqbal.com",
+    title: p.title,
+    url: `/writing/${p.slug}`,
+    date: p.date,
+    excerpt: p.excerpt,
+  }));
+  const posts = [...local, ...external].sort((a, b) =>
+    (b.date ?? "").localeCompare(a.date ?? "")
+  );
+
   return (
     <>
       <Navbar />
-      <FlyingRobot />
-      {/* the page is a curtain: it lifts at the end to reveal the footer */}
-      <main className="relative z-10 bg-white pb-24">
-        <Hero />
-        <ThreadCanvas>
-          <WhyKashan />
-          <ProofBento />
-          <CaseStudies />
-          <Manifesto />
-          <Writing />
-          <Videos />
-          <Community />
-          <DigitalProducts />
-          <DarkAct />
-          <FAQ />
-          <FinalCTA />
-        </ThreadCanvas>
+      <main className="relative bg-bg">
+        <Hero latestVideo={videos[0]} />
+        <Latest videos={videos} posts={posts} />
+        <PressStrip />
+        <WorkPreview />
+        <AboutTeaser />
+        <section className="relative bg-bg pb-24 sm:pb-32">
+          <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-16">
+            <NewsletterCard source="home" />
+          </div>
+        </section>
+        <FollowBand />
+        <BookCTA />
       </main>
-      <div className="sticky bottom-0 z-0">
-        <Footer />
-      </div>
+      <Footer />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -83,6 +95,12 @@ const jsonLd = {
         "https://medium.com/@kashaniqbal",
         "https://www.youtube.com/@devkashaniqbal",
       ],
+      subjectOf: PRESS.map((p) => ({
+        "@type": "Article",
+        headline: p.headline,
+        url: p.href,
+        publisher: { "@type": "Organization", name: p.outlet },
+      })),
     },
     {
       "@type": "WebSite",

@@ -2,14 +2,18 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white px-6 text-center">
+    <main className="relative isolate flex min-h-screen flex-col items-center justify-center overflow-hidden bg-bg px-6 text-center">
+      <div
+        aria-hidden
+        className="gold-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[60%]"
+      />
       {/* ghost numeral */}
       <span
         aria-hidden
-        className="pointer-events-none absolute select-none font-semibold leading-none tracking-[-0.05em]"
+        className="pointer-events-none absolute -z-10 select-none font-display font-extrabold leading-none tracking-[-0.05em]"
         style={{
           fontSize: "clamp(14rem, 42vw, 34rem)",
-          WebkitTextStroke: "1px #eceef2",
+          WebkitTextStroke: "1px rgba(212,175,106,0.16)",
           color: "transparent",
         }}
       >
@@ -17,45 +21,41 @@ export default function NotFound() {
       </span>
 
       <div className="relative">
-        <span
-          aria-hidden
-          className="mx-auto block h-14 w-px bg-gradient-to-b from-transparent via-[#c4c7cf] to-[#8e919b]"
-        />
-        <span
-          aria-hidden
-          className="mx-auto mb-10 mt-[-1px] block h-2 w-2 rounded-full bg-[#e8eaef]"
-          style={{ boxShadow: "0 0 12px rgba(190,193,204,0.8)" }}
-        />
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.3em] text-[#9a9da6]">
-          Lost thread
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.3em] text-gold">
+          Page not found
         </p>
         <h1
-          className="mt-5 font-semibold leading-[1.04] tracking-[-0.04em] text-ink"
+          className="mt-5 font-display font-extrabold leading-[1.04] tracking-[-0.03em] text-ink"
           style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)" }}
         >
           This page doesn&rsquo;t exist.
           <br />
-          <span className="text-[#9a9da6]">Yet.</span>
+          <span className="gold-text">Yet.</span>
         </h1>
         <p className="mx-auto mt-6 max-w-[38ch] text-[15.5px] leading-relaxed text-ink-soft">
-          The ecosystem is still growing — what you&rsquo;re looking for may
-          simply not be built yet.
+          The link may be old, or the page may not be built yet. Try the latest
+          videos and posts instead.
         </p>
-        <Link
-          href="/"
-          className="group relative mt-10 inline-flex h-[50px] items-center gap-2.5 overflow-hidden rounded-full px-8 text-[14.5px] font-medium text-white"
-          style={{
-            background:
-              "linear-gradient(180deg, #33343a 0%, #17171a 55%, #0c0c0e 100%)",
-            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.16)",
-          }}
-        >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -translate-x-[130%] bg-[linear-gradient(105deg,transparent_35%,rgba(255,255,255,0.2)_50%,transparent_65%)] transition-transform duration-700 ease-out group-hover:translate-x-[130%]"
-          />
-          Back to the beginning
-        </Link>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/"
+            className="inline-flex h-[50px] items-center rounded-full px-8 text-[14.5px] font-semibold text-navy-deep"
+            style={{
+              background:
+                "linear-gradient(135deg, #e8c98a 0%, #d4af6a 60%, #a3854f 100%)",
+              boxShadow:
+                "inset 0 1px 0 rgba(255,255,255,0.4), 0 10px 30px -10px rgba(212,175,106,0.55)",
+            }}
+          >
+            Back home
+          </Link>
+          <Link
+            href="/watch"
+            className="inline-flex h-[50px] items-center rounded-full border border-hairline-strong px-7 text-[14.5px] font-medium text-ink transition-colors hover:border-gold-soft hover:text-gold"
+          >
+            Watch
+          </Link>
+        </div>
       </div>
     </main>
   );

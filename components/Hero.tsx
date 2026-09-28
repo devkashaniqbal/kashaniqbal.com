@@ -1,105 +1,189 @@
 "use client";
 
 import Image from "next/image";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { ABOUT } from "@/lib/content";
+import { PLATFORMS, type FeedItem } from "@/lib/feed";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const STATS = [
-  { value: "+40K", label: "Users across shipped products" },
-  { value: "+12,400", label: "Hours automated" },
-];
-
-/* Deterministic mote field (no Math.random → no hydration drift). */
-const MOTES = Array.from({ length: 11 }, (_, i) => ({
-  left: 8 + ((i * 47) % 40),
-  top: 12 + ((i * 31) % 72),
-  size: 2 + (i % 3),
-  peak: 0.25 + ((i * 13) % 30) / 100,
-  delay: (i * 1.9) % 14,
-  dur: 15 + ((i * 2.7) % 11),
-}));
-
-function GhostButton() {
-  return (
-    <motion.a
-      href="#videos"
-      className="group inline-flex h-[52px] items-center gap-3 rounded-full border border-hairline bg-white/60 px-7 text-[15px] font-medium text-ink backdrop-blur-sm"
-      whileHover={{
-        y: -2,
-        boxShadow: "0 10px 30px -10px rgba(20,20,30,0.16)",
-        borderColor: "#dcdcdc",
-      }}
-      whileTap={{ scale: 0.97 }}
-      transition={{ type: "spring", stiffness: 400, damping: 26 }}
-    >
-      <span className="relative flex h-6 w-6 items-center justify-center rounded-full border border-[#d8d8dc] transition-colors duration-300 group-hover:border-ink">
-        <span
-          aria-hidden
-          className="ml-[1.5px] block h-0 w-0 border-y-[3.5px] border-l-[5.5px] border-y-transparent border-l-ink"
-        />
-      </span>
-      Watch Videos
-    </motion.a>
-  );
-}
-
-function PrimaryButton() {
-  return (
-    <motion.a
-      href="#projects"
-      className="group relative inline-flex h-[52px] items-center gap-2.5 overflow-hidden rounded-full px-8 text-[15px] font-medium text-white"
-      style={{
-        background: "linear-gradient(135deg, #7C6AF0 0%, #4F46E5 100%)",
-        boxShadow:
-          "inset 0 1px 0 rgba(255,255,255,0.25), 0 10px 28px -10px rgba(93,78,232,0.55)",
-      }}
-      whileHover={{
-        scale: 1.03,
-        boxShadow:
-          "inset 0 1px 0 rgba(255,255,255,0.3), 0 16px 40px -10px rgba(93,78,232,0.7)",
-      }}
-      whileTap={{ scale: 0.97 }}
-      transition={{ type: "spring", stiffness: 400, damping: 24 }}
-    >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -translate-x-[130%] bg-[linear-gradient(105deg,transparent_35%,rgba(255,255,255,0.2)_50%,transparent_65%)] transition-transform duration-700 ease-out group-hover:translate-x-[130%]"
-      />
-      See My Work
-      <span
-        aria-hidden
-        className="transition-transform duration-300 ease-out group-hover:translate-x-1"
-      >
-        →
-      </span>
-    </motion.a>
-  );
-}
-
-/** The hero portrait — fixed to /portrait.png, independent of the
- *  mentor-section photo (which can change without touching the hero). */
 const HERO_PORTRAIT = "/portrait.png";
 
-/** The portrait — real photo when provided, a lit placeholder until. */
-function Portrait() {
+const CHIPS = [
+  { label: "YouTube", sub: "Watch", href: PLATFORMS[0].href, pos: "right-[2%] top-[10%]", float: 0 },
+  { label: "Instagram", sub: "Reels", href: PLATFORMS[1].href, pos: "left-[0%] top-[30%]", float: 1.2 },
+  { label: "Medium", sub: "Read", href: PLATFORMS[3].href, pos: "right-[0%] top-[46%]", float: 2.1 },
+];
+
+const TICKER = [
+  "AI Engineering",
+  "Automation",
+  "Full-Stack",
+  "Building in public",
+  "Shopify",
+  "Videos every week",
+  "Posts & postmortems",
+];
+
+function GoldButton({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <div className="relative h-full w-full">
-      {HERO_PORTRAIT ? (
-        <>
-          {/* backdrop glow so the cutout sits in light, not in a void */}
+    <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+      <Link
+        href={href}
+        className="group relative inline-flex h-[52px] items-center gap-2.5 overflow-hidden rounded-full px-8 text-[15px] font-semibold text-navy-deep"
+        style={{
+          background: "linear-gradient(135deg, #e8c98a 0%, #d4af6a 60%, #a3854f 100%)",
+          boxShadow:
+            "inset 0 1px 0 rgba(255,255,255,0.4), 0 10px 30px -10px rgba(212,175,106,0.55)",
+        }}
+      >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -translate-x-[130%] bg-[linear-gradient(105deg,transparent_35%,rgba(255,255,255,0.35)_50%,transparent_65%)] transition-transform duration-700 ease-out group-hover:translate-x-[130%]"
+        />
+        {children}
+      </Link>
+    </motion.div>
+  );
+}
+
+export default function Hero({ latestVideo }: { latestVideo?: FeedItem }) {
+  const reduce = useReducedMotion();
+
+  return (
+    <section className="relative isolate overflow-hidden bg-bg">
+      {/* ambient lighting */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="gold-glow absolute inset-x-0 top-0 h-[75%]" />
+        <div
+          className="absolute -right-[12%] top-[4%] h-[85%] w-[62%] rounded-full"
+          style={{
+            background:
+              "radial-gradient(closest-side, rgba(24,38,88,0.95), transparent 72%)",
+            filter: "blur(30px)",
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.05]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+            maskImage:
+              "radial-gradient(ellipse 70% 60% at 50% 30%, #000, transparent 75%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 70% 60% at 50% 30%, #000, transparent 75%)",
+          }}
+        />
+        <div className="grain absolute inset-0 opacity-[0.03] mix-blend-overlay" />
+      </div>
+
+      <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-0 px-6 pt-28 sm:px-10 sm:pt-32 lg:min-h-[min(860px,calc(100svh-56px))] lg:grid-cols-[1.08fr_1fr] lg:px-16">
+        {/* — copy — */}
+        <div className="relative z-20 flex flex-col justify-center pb-10 lg:pb-20">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
+            className="mb-7 inline-flex w-fit items-center gap-2.5 rounded-full border border-hairline-strong bg-white/[0.04] px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-soft backdrop-blur"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
+            </span>
+            New videos every week
+          </motion.p>
+
+          <h1
+            className="font-display font-extrabold leading-[0.96] tracking-[-0.035em] text-ink"
+            style={{ fontSize: "clamp(2.9rem, 6.4vw, 5.5rem)" }}
+          >
+            {["I build AI.", "You watch"].map((line, i) => (
+              <span key={line} className="block overflow-hidden pb-[0.08em]">
+                <motion.span
+                  className="block"
+                  initial={{ y: "112%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 1.1, ease: EASE, delay: 0.35 + i * 0.12 }}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+            <span className="block overflow-hidden pb-[0.12em]">
+              <motion.span
+                className="gold-text block"
+                initial={{ y: "112%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 1.1, ease: EASE, delay: 0.59 }}
+              >
+                me do it.
+              </motion.span>
+            </span>
+          </h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: EASE, delay: 0.85 }}
+            className="mt-6 max-w-[46ch] text-[16.5px] leading-relaxed text-ink-soft"
+          >
+            I&rsquo;m <span className="text-ink">Kashan Iqbal</span> — an AI engineer
+            and full-stack developer. I ship AI products and automation for real businesses, then share
+            every build, mistake and lesson in videos and posts.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: EASE, delay: 1.05 }}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
+            <GoldButton href="/watch">Watch the latest →</GoldButton>
+            <Link
+              href="/contact"
+              className="inline-flex h-[52px] items-center rounded-full border border-hairline-strong px-7 text-[15px] font-medium text-ink transition-colors hover:border-gold-soft hover:text-gold"
+            >
+              Book a Call
+            </Link>
+          </motion.div>
+
+          {/* stats strip */}
+          <motion.dl
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: EASE, delay: 1.25 }}
+            className="glass-panel mt-11 grid max-w-[560px] grid-cols-3 divide-x divide-hairline"
+            style={{ borderRadius: 18 }}
+          >
+            {ABOUT.stats.map((s) => (
+              <div key={s.label} className="px-5 py-5">
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-display text-[26px] font-extrabold leading-none tracking-tight text-ink">
+                  {s.value}
+                </dd>
+                <p className="mt-2 text-[11.5px] leading-snug text-ink-soft">
+                  {s.label}
+                </p>
+              </div>
+            ))}
+          </motion.dl>
+        </div>
+
+        {/* — portrait — */}
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1.4, ease: EASE, delay: 0.5 }}
+          className="relative h-[480px] sm:h-[600px] lg:h-full lg:min-h-[680px]"
+        >
           <div
             aria-hidden
-            className="absolute inset-0"
+            className="absolute inset-x-[6%] bottom-0 top-[6%] rounded-t-[999px] border border-hairline"
             style={{
               background:
-                "radial-gradient(60% 55% at 52% 42%, rgba(206,199,250,0.75), rgba(227,240,252,0.4) 60%, transparent 82%)",
+                "linear-gradient(180deg, rgba(212,175,106,0.14), rgba(10,17,40,0) 72%)",
             }}
           />
           <Image
@@ -107,254 +191,96 @@ function Portrait() {
             alt={`Portrait of ${ABOUT.name}`}
             fill
             priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-contain object-bottom grayscale"
+            sizes="(max-width: 1024px) 100vw, 45vw"
+            className="object-contain object-bottom"
             style={{
-              filter:
-                "grayscale(1) drop-shadow(0 24px 36px rgba(20,25,35,0.28))",
+              filter: "drop-shadow(0 30px 50px rgba(0,0,0,0.55)) contrast(1.04)",
             }}
           />
-          {/* floor contact shadow */}
-          <div
-            aria-hidden
-            className="absolute inset-x-[18%] bottom-0 h-10"
-            style={{
-              background:
-                "radial-gradient(50% 100% at 50% 100%, rgba(20,25,35,0.18), transparent 70%)",
-            }}
-          />
-        </>
-      ) : (
-        <div aria-hidden className="absolute inset-0">
-          {/* placeholder — swap by dropping /public/portrait.jpg and
-              setting ABOUT.portrait in lib/content.ts */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(75% 65% at 60% 38%, rgba(226,230,238,0.9), rgba(240,242,246,0.4) 60%, transparent 85%)",
-            }}
-          />
-          <span
-            className="absolute left-1/2 top-[40%] -translate-x-1/2 -translate-y-1/2 select-none font-semibold leading-none tracking-[-0.05em]"
-            style={{
-              fontSize: "clamp(11rem, 24vw, 21rem)",
-              WebkitTextStroke: "1.5px #dde2e9",
-              color: "transparent",
-            }}
-          >
-            K
-          </span>
-          <div className="absolute inset-x-0 bottom-10 flex justify-center">
-            <span className="rounded-full border border-hairline bg-white/70 px-4 py-2 font-mono text-[9.5px] uppercase tracking-[0.26em] text-[#9a9da6] backdrop-blur-sm">
-              Portrait arriving soon
-            </span>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
-export default function Hero() {
-  const reduce = useReducedMotion();
-  const { scrollY } = useScroll();
-  // the handoff: the vitrine recedes as the page takes over
-  const exitScale = useTransform(scrollY, [0, 700], [1, 0.955]);
-  const exitY = useTransform(scrollY, [0, 700], [0, 54]);
-  const exitOpacity = useTransform(scrollY, [300, 850], [1, 0.55]);
-
-  return (
-    <section className="flex justify-center px-[3%] pt-[104px] sm:pt-[112px]">
-      <motion.div
-        className="w-full max-w-[1640px]"
-        style={
-          reduce
-            ? undefined
-            : { scale: exitScale, y: exitY, opacity: exitOpacity }
-        }
-      >
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98, y: 14 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1.3, ease: EASE, delay: 0.15 }}
-          className="relative w-full overflow-hidden rounded-card border border-hairline bg-white"
-          style={{
-            boxShadow:
-              "0 1px 2px rgba(20,20,30,0.04), 0 24px 80px -32px rgba(20,20,30,0.12)",
-          }}
-        >
-          {/* ————— ambient lighting stack ————— */}
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 z-10"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 2.4, ease: "easeOut", delay: 0.35 }}
-          >
-            <div
-              className="aurora-a absolute -top-[30%] -left-[15%] h-[85%] w-[70%] rounded-full"
-              style={{
-                background:
-                  "radial-gradient(closest-side, rgba(196,186,250,0.55), transparent 70%)",
-                filter: "blur(60px)",
+          {/* floating platform chips */}
+          {CHIPS.map((b) => (
+            <motion.a
+              key={b.label}
+              href={b.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={
+                reduce
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 1, scale: 1, y: [0, -8, 0] }
+              }
+              transition={{
+                opacity: { duration: 0.8, delay: 1.3 + b.float * 0.15 },
+                scale: { duration: 0.8, delay: 1.3 + b.float * 0.15, ease: EASE },
+                y: { duration: 5 + b.float, repeat: Infinity, ease: "easeInOut", delay: b.float },
               }}
-            />
-            <div
-              className="aurora-b absolute -right-[15%] top-[0%] h-[80%] w-[60%] rounded-full"
-              style={{
-                background:
-                  "radial-gradient(closest-side, rgba(143,208,245,0.45), transparent 70%)",
-                filter: "blur(65px)",
-              }}
-            />
-            <div
-              className="aurora-c absolute -bottom-[35%] left-[20%] h-[80%] w-[65%] rounded-full"
-              style={{
-                background:
-                  "radial-gradient(closest-side, rgba(224,231,255,0.75), transparent 70%)",
-                filter: "blur(65px)",
-              }}
-            />
-            <div className="rays absolute inset-[-20%] opacity-45 mix-blend-soft-light" />
-            {MOTES.map((m, i) => (
-              <span
-                key={i}
-                className="mote absolute"
-                style={
-                  {
-                    left: `${m.left}%`,
-                    top: `${m.top}%`,
-                    width: m.size,
-                    height: m.size,
-                    "--mote-peak": m.peak,
-                    "--mote-delay": `${m.delay}s`,
-                    "--mote-dur": `${m.dur}s`,
-                  } as React.CSSProperties
-                }
-              />
-            ))}
-            <div className="grain absolute inset-0 opacity-[0.022] mix-blend-overlay" />
-            <div
-              className="absolute inset-0 rounded-card"
-              style={{
-                boxShadow:
-                  "inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -40px 80px -50px rgba(226,228,235,0.7)",
-              }}
-            />
-          </motion.div>
-
-          {/* ————— vertical rails ————— */}
-          <span
-            aria-hidden
-            className="absolute left-7 top-16 z-20 hidden origin-top-left rotate-90 font-mono text-[9px] uppercase tracking-[0.34em] text-[#b3b6be] lg:block"
-          >
-AI Engineer · Full-Stack Developer
-          </span>
-          <span
-            aria-hidden
-            className="absolute bottom-8 left-7 z-20 hidden font-mono text-[9px] uppercase tracking-[0.34em] text-[#b3b6be] lg:block"
-          >
-            2026
-          </span>
-
-          {/* ————— content grid ————— */}
-          <div className="relative grid min-h-[640px] grid-cols-1 lg:h-[min(820px,calc(100svh-140px))] lg:min-h-[680px] lg:grid-cols-[1.02fr_1fr]">
-            {/* left — copy */}
-            <div className="relative z-20 flex flex-col justify-center px-7 pb-16 pt-16 sm:px-12 lg:py-0 lg:pl-20 xl:pl-28">
-              {/* stats — the receipts come first */}
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, ease: EASE, delay: 0.45 }}
-                className="mb-12 flex gap-14"
-              >
-                {STATS.map((s) => (
-                  <div key={s.label}>
-                    <p className="text-[30px] font-semibold leading-none tracking-tight text-ink">
-                      {s.value}
-                    </p>
-                    <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#9a9da6]">
-                      {s.label}
-                    </p>
-                  </div>
-                ))}
-              </motion.div>
-
-              <h1
-                className="font-semibold leading-[0.92] tracking-[-0.05em] text-ink"
-                style={{ fontSize: "clamp(4.6rem, 11vw, 9.5rem)" }}
-              >
-                <span className="block overflow-hidden pb-[0.06em]">
-                  <motion.span
-                    className="block"
-                    initial={{ y: "112%" }}
-                    animate={{ y: "0%" }}
-                    transition={{ duration: 1.2, ease: EASE, delay: 0.6 }}
-                  >
-                    Hello<span className="metal-text">.</span>
-                  </motion.span>
-                </span>
-              </h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, ease: EASE, delay: 0.95 }}
-                className="mt-6 max-w-[42ch] text-[17px] leading-relaxed text-ink-soft"
-              >
-                <span className="text-ink">— It&rsquo;s Kashan Iqbal,</span> an
-                AI engineer and full-stack developer building AI products,
-                automation systems, and the occasional Shopify store.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, ease: EASE, delay: 1.15 }}
-                className="mt-10 flex flex-wrap items-center gap-4"
-              >
-                <PrimaryButton />
-                <GhostButton />
-              </motion.div>
-
-              {/* scroll cue */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 1.9 }}
-                className="mt-14 flex items-center gap-2.5 lg:absolute lg:bottom-10 lg:mt-0"
-              >
-                <span className="font-mono text-[9.5px] uppercase tracking-[0.28em] text-[#9a9da6]">
-                  Scroll down
-                </span>
-                <motion.span
-                  aria-hidden
-                  className="text-[12px] text-[#9a9da6]"
-                  animate={reduce ? undefined : { y: [0, 4, 0] }}
-                  transition={{
-                    duration: 1.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  ↓
-                </motion.span>
-              </motion.div>
-            </div>
-
-            {/* right — the portrait, bleeding to the card edge */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1.5, ease: EASE, delay: 0.7 }}
-              className="relative h-[440px] sm:h-[520px] lg:h-full"
+              className={`glass-panel absolute z-20 hidden items-center gap-3 px-4 py-3 sm:flex ${b.pos}`}
+              style={{ borderRadius: 16 }}
             >
-              <Portrait />
-            </motion.div>
-          </div>
+              <span className="h-2 w-2 rounded-full bg-gold shadow-[0_0_10px_var(--color-gold)]" />
+              <span className="leading-tight">
+                <span className="block text-[13px] font-semibold text-ink">{b.label}</span>
+                <span className="block font-mono text-[9.5px] uppercase tracking-[0.2em] text-ink-soft">
+                  {b.sub}
+                </span>
+              </span>
+            </motion.a>
+          ))}
+
+          {/* latest video card */}
+          {latestVideo && (
+            <motion.a
+              href={latestVideo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: EASE, delay: 1.6 }}
+              className="glass-panel group absolute bottom-4 left-0 z-30 flex w-[min(320px,86%)] items-center gap-3 p-2.5 sm:bottom-8"
+              style={{ borderRadius: 16, background: "rgba(8,12,24,0.78)" }}
+            >
+              <div className="relative h-[58px] w-[92px] shrink-0 overflow-hidden rounded-[10px]">
+                {latestVideo.thumbnail && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={latestVideo.thumbnail}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                )}
+                <span className="absolute inset-0 flex items-center justify-center bg-black/30 text-[12px] text-gold">
+                  ▶
+                </span>
+              </div>
+              <div className="min-w-0 pr-2">
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-gold">
+                  Latest video
+                </p>
+                <p className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">
+                  {latestVideo.title}
+                </p>
+              </div>
+            </motion.a>
+          )}
         </motion.div>
-      </motion.div>
+      </div>
+
+      {/* ticker */}
+      <div className="relative overflow-hidden border-y border-hairline bg-navy-deep/70 py-4">
+        <div className="ticker flex w-max gap-12 whitespace-nowrap">
+          {[...TICKER, ...TICKER, ...TICKER, ...TICKER].map((t, i) => (
+            <span
+              key={i}
+              className="flex items-center gap-12 font-mono text-[11px] uppercase tracking-[0.26em] text-ink-soft"
+            >
+              {t}
+              <span className="h-1 w-1 rounded-full bg-gold" />
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

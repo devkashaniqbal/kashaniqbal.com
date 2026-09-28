@@ -1,16 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Instrument_Sans, Geist_Mono } from "next/font/google";
+import { Montserrat, Poppins, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
-import Intro from "@/components/Intro";
 import CursorHalo from "@/components/CursorHalo";
 import CommandPalette from "@/components/CommandPalette";
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: ["600", "700", "800"],
+});
+
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 const geistMono = Geist_Mono({
@@ -77,7 +82,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#05070d",
   width: "device-width",
   initialScale: 1,
 };
@@ -88,12 +93,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${instrumentSans.variable} ${geistMono.variable} bg-paper text-ink antialiased`}
-      >
+    <html
+      lang="en"
+      className={`${montserrat.variable} ${poppins.variable} ${geistMono.variable}`}
+    >
+      <body className="bg-bg text-ink antialiased">
         <LenisProvider>
-          <Intro />
           {children}
           <CursorHalo />
           <CommandPalette />

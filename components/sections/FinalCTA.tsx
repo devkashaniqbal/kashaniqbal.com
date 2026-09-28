@@ -114,7 +114,7 @@ export default function FinalCTA() {
             className="mt-11 flex flex-wrap items-center justify-center gap-4"
           >
             <motion.a
-              href="#products"
+              href="/#products"
               className="group relative inline-flex h-[52px] items-center overflow-hidden rounded-full px-8 text-[15px] font-medium text-white"
               style={{
                 background: "linear-gradient(135deg, #7C6AF0 0%, #4F46E5 100%)",
