@@ -82,19 +82,19 @@ export default async function BlogPostPage({
   return (
     <>
       <ReadingProgress />
-      <Navbar />
-      <main className="relative bg-bg pb-24">
+      <Navbar theme="bold" />
+      <main className="relative bg-bold-bg pb-24">
         {/* header */}
-        <header className="relative isolate overflow-hidden pt-36 sm:pt-40">
+        <header className="relative isolate overflow-hidden pt-40 sm:pt-48">
           <PostCover
             slug={post.slug}
-            className="absolute inset-0 -z-10 opacity-60"
+            className="absolute inset-0 -z-10 opacity-45"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-bg/40 via-bg/70 to-bg" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-bold-bg/50 via-bold-bg/80 to-bold-bg" />
           <div className="mx-auto w-full max-w-[820px] px-6 pb-14 sm:px-10">
             <Link
               href="/writing"
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft transition-colors hover:text-gold"
+              className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wide text-bold-ink-dim transition-colors hover:text-bold-lime"
             >
               ← Writing
             </Link>
@@ -103,22 +103,19 @@ export default async function BlogPostPage({
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-gold-dim bg-gold-dim/30 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-gold"
+                  className="rounded-full border border-bold-line-strong px-3 py-1 text-[10.5px] font-medium uppercase tracking-wide text-bold-lime"
                 >
                   {tag}
                 </span>
               ))}
             </div>
 
-            <h1
-              className="mt-5 font-display font-extrabold leading-[1.06] tracking-[-0.03em] text-ink"
-              style={{ fontSize: "clamp(2.2rem, 5vw, 3.7rem)" }}
-            >
+            <h1 className="mt-5 font-sans font-[900] uppercase leading-[1.0] tracking-tight text-bold-ink" style={{ fontSize: "clamp(2rem, 4.6vw, 3.4rem)" }}>
               {post.title}
             </h1>
 
             <div className="mt-8 flex items-center gap-4">
-              <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-hairline-strong bg-navy">
+              <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-bold-line-strong">
                 <Image
                   src="/portrait.png"
                   alt=""
@@ -128,8 +125,8 @@ export default async function BlogPostPage({
                 />
               </span>
               <div className="leading-tight">
-                <p className="text-[14.5px] font-semibold text-ink">Kashan Iqbal</p>
-                <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
+                <p className="text-[14.5px] font-semibold text-bold-ink">Kashan Iqbal</p>
+                <p className="mt-1 text-[12px] font-medium uppercase tracking-wide text-bold-ink-dim">
                   {formatDate(post.date)} · {post.readTime} read
                 </p>
               </div>
@@ -138,18 +135,15 @@ export default async function BlogPostPage({
         </header>
 
         <article className="mx-auto w-full max-w-[820px] px-6 sm:px-10">
-          <div className="border-t border-hairline pt-12">
+          <div className="border-t border-bold-line-strong pt-12">
             <div className="max-w-[68ch]">
               {lead && (
-                <p className="mb-8 font-display text-[clamp(1.2rem,2.2vw,1.45rem)] font-semibold leading-[1.55] tracking-tight text-ink">
+                <p className="mb-8 font-sans text-[clamp(1.15rem,2.1vw,1.4rem)] font-semibold leading-[1.55] tracking-tight text-bold-ink">
                   {lead}
                 </p>
               )}
               {restParas.map((para, i) => (
-                <p
-                  key={i}
-                  className="mb-7 text-[17.5px] leading-[1.85] text-[#b9bece] last:mb-0"
-                >
+                <p key={i} className="mb-7 text-[17px] leading-[1.85] text-bold-ink-dim last:mb-0">
                   {para}
                 </p>
               ))}
@@ -157,8 +151,8 @@ export default async function BlogPostPage({
           </div>
 
           {/* share */}
-          <div className="mt-14 flex flex-wrap items-center gap-3 border-t border-hairline pt-8">
-            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink-faint">
+          <div className="mt-14 flex flex-wrap items-center gap-3 border-t border-bold-line-strong pt-8">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-bold-ink-dim">
               Share
             </span>
             {[
@@ -170,7 +164,7 @@ export default async function BlogPostPage({
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-hairline-strong px-4 py-1.5 text-[13px] text-ink-soft transition-colors hover:border-gold-soft hover:text-gold"
+                className="rounded-full border border-bold-line-strong px-4 py-1.5 text-[13px] text-bold-ink-dim transition-colors hover:border-bold-lime hover:text-bold-lime"
               >
                 {s.label}
               </a>
@@ -183,8 +177,8 @@ export default async function BlogPostPage({
           </div>
 
           {/* author */}
-          <div className="glass-panel mt-8 flex items-start gap-5 p-6 sm:p-7">
-            <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-hairline-strong bg-navy">
+          <div className="mt-8 flex items-start gap-5 rounded-sm border border-bold-line-strong bg-bold-bg-raised p-6 sm:p-7">
+            <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-bold-line-strong">
               <Image
                 src="/portrait.png"
                 alt="Kashan Iqbal"
@@ -194,15 +188,15 @@ export default async function BlogPostPage({
               />
             </span>
             <div>
-              <p className="font-display text-[17px] font-bold text-ink">Kashan Iqbal</p>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-ink-soft">
+              <p className="font-sans text-[16px] font-[800] text-bold-ink">Kashan Iqbal</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-bold-ink-dim">
                 AI engineer and full-stack developer. I build AI products and
                 automation, and write about what actually happens when they
                 hit production.
               </p>
               <Link
                 href="/about"
-                className="mt-3 inline-flex text-[13.5px] font-medium text-gold hover:opacity-80"
+                className="mt-3 inline-flex text-[13.5px] font-semibold text-bold-lime hover:opacity-80"
               >
                 More about me →
               </Link>
@@ -211,20 +205,16 @@ export default async function BlogPostPage({
 
           {/* prev / next */}
           {(newer || older) && (
-            <nav
-              aria-label="More posts"
-              className="mt-8 grid gap-4 sm:grid-cols-2"
-            >
+            <nav aria-label="More posts" className="mt-8 grid gap-4 sm:grid-cols-2">
               {older ? (
                 <Link
                   href={`/writing/${older.slug}`}
-                  className="glass-panel group p-6 transition-transform duration-500 hover:-translate-y-1"
-                  style={{ borderRadius: 18 }}
+                  className="group rounded-sm border border-bold-line-strong bg-bold-bg-raised p-6 transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-faint">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-bold-ink-dim">
                     ← Previous
                   </p>
-                  <p className="mt-2 font-display text-[16px] font-bold leading-snug text-ink transition-colors group-hover:text-gold">
+                  <p className="mt-2 text-[15.5px] font-[800] leading-snug text-bold-ink transition-colors group-hover:text-bold-lime">
                     {older.title}
                   </p>
                 </Link>
@@ -234,13 +224,12 @@ export default async function BlogPostPage({
               {newer ? (
                 <Link
                   href={`/writing/${newer.slug}`}
-                  className="glass-panel group p-6 text-right transition-transform duration-500 hover:-translate-y-1"
-                  style={{ borderRadius: 18 }}
+                  className="group rounded-sm border border-bold-line-strong bg-bold-bg-raised p-6 text-right transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-faint">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-bold-ink-dim">
                     Next →
                   </p>
-                  <p className="mt-2 font-display text-[16px] font-bold leading-snug text-ink transition-colors group-hover:text-gold">
+                  <p className="mt-2 text-[15.5px] font-[800] leading-snug text-bold-ink transition-colors group-hover:text-bold-lime">
                     {newer.title}
                   </p>
                 </Link>
@@ -251,7 +240,7 @@ export default async function BlogPostPage({
           )}
         </article>
       </main>
-      <Footer />
+      <Footer theme="bold" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

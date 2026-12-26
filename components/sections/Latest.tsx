@@ -44,7 +44,7 @@ export function FeedCard({ item }: { item: FeedItem }) {
         </span>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-[17px] font-bold leading-snug tracking-tight text-ink transition-colors group-hover:text-gold">
+        <h3 className="font-sans text-[17px] font-[800] leading-snug tracking-tight text-bold-ink transition-colors group-hover:text-bold-lime">
           {item.title}
         </h3>
         {item.excerpt && (
@@ -88,10 +88,10 @@ export default function Latest({
         {/* videos */}
         <div className="flex items-end justify-between gap-6">
           <div>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-gold">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-bold-lime">
               Watch
             </p>
-            <h2 className="mt-3 font-display text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-tight tracking-tight text-ink">
+            <h2 className="mt-3 text-[clamp(1.9rem,4vw,3rem)] font-sans font-[900] uppercase leading-[0.98] tracking-tight text-bold-ink">
               Latest videos
             </h2>
           </div>
@@ -113,10 +113,10 @@ export default function Latest({
         {/* posts */}
         <div className="mt-24 flex items-end justify-between gap-6">
           <div>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-gold">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-bold-lime">
               Read
             </p>
-            <h2 className="mt-3 font-display text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-tight tracking-tight text-ink">
+            <h2 className="mt-3 text-[clamp(1.9rem,4vw,3rem)] font-sans font-[900] uppercase leading-[0.98] tracking-tight text-bold-ink">
               Latest writing
             </h2>
           </div>

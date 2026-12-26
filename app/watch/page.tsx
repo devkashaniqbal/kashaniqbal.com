@@ -18,16 +18,13 @@ export default async function WatchPage() {
 
   return (
     <>
-      <Navbar />
-      <main className="relative min-h-screen bg-bg pb-24 pt-40">
+      <Navbar theme="bold" />
+      <main className="relative min-h-screen bg-bold-bg pb-24 pt-40 sm:pt-48">
         <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-16">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-gold">
-            Watch
-          </p>
-          <h1 className="mt-3 font-display text-[clamp(2.4rem,5.5vw,4.4rem)] font-extrabold leading-[1.02] tracking-tight text-ink">
-            Building AI, on camera.
+          <h1 className="font-sans text-[clamp(2.4rem,5.5vw,4.4rem)] font-[900] uppercase leading-[0.98] tracking-tight text-bold-ink">
+            Building AI, <span className="text-bold-signal">on camera.</span>
           </h1>
-          <p className="mt-5 max-w-[52ch] text-[16.5px] leading-relaxed text-ink-soft">
+          <p className="mt-6 max-w-[52ch] text-[16.5px] leading-relaxed text-bold-ink-dim">
             Every build, mistake and lesson — across YouTube, Instagram and more.
           </p>
 
@@ -39,7 +36,7 @@ export default async function WatchPage() {
                 href={PLATFORMS[0].href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-panel col-span-full flex min-h-[220px] items-center justify-center p-8 text-[14px] text-ink-soft transition-colors hover:text-gold"
+                className="col-span-full flex min-h-[220px] items-center justify-center rounded-sm border border-bold-line-strong bg-bold-bg-raised p-8 text-[14px] text-bold-ink-dim transition-colors hover:text-bold-lime"
               >
                 Watch on YouTube →
               </a>
@@ -47,7 +44,7 @@ export default async function WatchPage() {
           </div>
         </div>
       </main>
-      <Footer />
+      <Footer theme="bold" />
     </>
   );
 }

@@ -114,7 +114,7 @@ export default function CommandPalette() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[95] bg-white/55 backdrop-blur-[6px]"
+          className="fixed inset-0 z-[95] bg-black/60 backdrop-blur-[6px]"
           onClick={close}
         >
           <motion.div
@@ -127,18 +127,18 @@ export default function CommandPalette() {
             transition={{ duration: 0.35, ease: EASE }}
             onClick={(e) => e.stopPropagation()}
             onKeyDown={onListKeys}
-            className="mx-auto mt-[16vh] w-[92%] max-w-[560px] overflow-hidden rounded-[20px] border border-hairline bg-white/95 shadow-[0_30px_90px_-25px_rgba(15,15,22,0.25)] backdrop-blur-2xl"
+            className="mx-auto mt-[16vh] w-[92%] max-w-[560px] overflow-hidden rounded-[20px] border border-bold-line-strong bg-bold-bg-raised/95 shadow-[0_30px_90px_-25px_rgba(0,0,0,0.8)] backdrop-blur-2xl"
           >
             <div className="flex items-center gap-3 border-b border-hairline px-5">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#c4c7cf]" />
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-bold-signal" />
               <input
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Where to?"
-                className="h-[54px] w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-[#b3b6be]"
+                className="h-[54px] w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-bold-ink-dim"
               />
-              <kbd className="rounded-md border border-hairline px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-widest text-[#9a9da6]">
+              <kbd className="rounded-md border border-hairline px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-widest text-bold-ink-dim">
                 esc
               </kbd>
             </div>
@@ -156,7 +156,7 @@ export default function CommandPalette() {
                 return (
                   <div key={`${cmd.group}-${cmd.label}`}>
                     {showGroup && (
-                      <p className="px-5 pb-1 pt-3 font-mono text-[9px] uppercase tracking-[0.24em] text-[#b3b6be]">
+                      <p className="px-5 pb-1 pt-3 font-mono text-[9px] uppercase tracking-[0.24em] text-bold-ink-dim">
                         {cmd.group}
                       </p>
                     )}
@@ -169,13 +169,13 @@ export default function CommandPalette() {
                       onMouseEnter={() => setActive(i)}
                       className={`flex w-full items-center justify-between px-5 py-2.5 text-left text-[14px] transition-colors duration-150 ${
                         i === active
-                          ? "bg-[#f4f5f8] text-ink"
+                          ? "bg-bold-signal/15 text-bold-ink"
                           : "text-ink-soft"
                       }`}
                     >
                       {cmd.label}
                       {cmd.hint && (
-                        <span className="font-mono text-[10.5px] text-[#b3b6be]">
+                        <span className="font-mono text-[10.5px] text-bold-ink-dim">
                           {cmd.hint}
                         </span>
                       )}
@@ -185,7 +185,7 @@ export default function CommandPalette() {
               })}
             </div>
 
-            <div className="flex items-center gap-5 border-t border-hairline px-5 py-3 font-mono text-[9px] uppercase tracking-[0.18em] text-[#b3b6be]">
+            <div className="flex items-center gap-5 border-t border-hairline px-5 py-3 font-mono text-[9px] uppercase tracking-[0.18em] text-bold-ink-dim">
               <span>↑↓ Navigate</span>
               <span>↵ Go</span>
               <span>Esc Close</span>

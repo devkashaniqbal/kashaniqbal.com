@@ -245,11 +245,7 @@ export default function VoiceAgentDemo({ compact = false }: { compact?: boolean 
           <div className="flex gap-3">
             <a
               href="/contact"
-              className="inline-flex h-11 items-center rounded-full px-6 text-[14px] font-semibold text-navy-deep"
-              style={{
-                background:
-                  "linear-gradient(135deg, #e8c98a 0%, #d4af6a 60%, #a3854f 100%)",
-              }}
+              className="inline-flex h-11 items-center rounded-full px-6 text-[14px] font-semibold bg-bold-signal text-bold-ink shadow-[0_12px_32px_-12px_rgba(163,32,63,0.8)] transition-transform hover:-translate-y-0.5"
             >
               Book a Call
             </a>

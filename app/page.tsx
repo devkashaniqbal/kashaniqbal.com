@@ -1,59 +1,51 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Latest from "@/components/sections/Latest";
-import {
-  PressStrip,
-  WorkPreview,
-  AboutTeaser,
-  FollowBand,
-  BookCTA,
-} from "@/components/sections/HomeSections";
-import { NewsletterCard } from "@/components/Newsletter";
 import Footer from "@/components/sections/Footer";
-import { FAQS, PRODUCTS, PRESS } from "@/lib/content";
-import { getSortedPosts } from "@/lib/blog";
-import { getVideos, getExternalPosts, type FeedItem } from "@/lib/feed";
+import {
+  AgencyHero,
+  AgencyTechTicker,
+  AgencyWork,
+  AgencyStats,
+  AgencyAbout,
+  AgencyWhy,
+  AgencySignatureBand,
+  AgencyServices,
+  AgencyProcess,
+  AgencyFAQ,
+  AgencyPress,
+  AgencyFinalCTA,
+} from "@/components/sections/Agency";
+import Testimonials from "@/components/Testimonials";
+import StatusStrip from "@/components/sections/StatusStrip";
+import RoiCalculator from "@/components/sections/RoiCalculator";
+import AgencyActivity from "@/components/sections/ActivityFeed";
+import { FAQS, PRESS } from "@/lib/content";
 import { getGalleryImages } from "@/lib/gallery";
 
 export const revalidate = 3600;
 
-export default async function Home() {
-  const [videos, external] = await Promise.all([
-    getVideos(6),
-    getExternalPosts(6),
-  ]);
-
-  const local: FeedItem[] = getSortedPosts().map((p) => ({
-    id: `site-${p.slug}`,
-    kind: "post",
-    platform: "kashaniqbal.com",
-    title: p.title,
-    url: `/writing/${p.slug}`,
-    date: p.date,
-    excerpt: p.excerpt,
-  }));
-  const posts = [...local, ...external].sort((a, b) =>
-    (b.date ?? "").localeCompare(a.date ?? "")
-  );
-
+export default function Home() {
   return (
     <>
-      <Navbar />
-      <main className="relative bg-bg">
-        <Hero latestVideo={videos[0]} />
-        <Latest videos={videos} posts={posts} />
-        <PressStrip />
-        <WorkPreview />
-        <AboutTeaser />
-        <section className="relative bg-bg pb-24 sm:pb-32">
-          <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-16">
-            <NewsletterCard source="home" />
-          </div>
-        </section>
-        <FollowBand />
-        <BookCTA />
+      <Navbar theme="bold" />
+      <main className="relative bg-bold-bg">
+        <AgencyHero />
+        <AgencyTechTicker />
+        <AgencyWork />
+        <StatusStrip />
+        <AgencyStats />
+        <AgencyAbout />
+        <AgencyActivity />
+        <Testimonials />
+        <AgencyWhy />
+        <RoiCalculator />
+        <AgencySignatureBand />
+        <AgencyServices />
+        <AgencyProcess />
+        <AgencyFAQ />
+        <AgencyPress />
+        <AgencyFinalCTA />
       </main>
-      <Footer />
+      <Footer theme="bold" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -126,26 +118,6 @@ const jsonLd = {
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
-      })),
-    },
-    {
-      "@type": "ItemList",
-      name: "Digital products by Kashan Iqbal",
-      itemListElement: PRODUCTS.map((product, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        item: {
-          "@type": "Product",
-          name: product.name,
-          description: product.line,
-          category: product.kind,
-          offers: {
-            "@type": "Offer",
-            price: product.price.replace("$", ""),
-            priceCurrency: "USD",
-            availability: "https://schema.org/InStock",
-          },
-        },
       })),
     },
     ...(galleryImages.length > 0

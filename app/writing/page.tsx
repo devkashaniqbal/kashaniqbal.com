@@ -7,12 +7,11 @@ import { NewsletterCard } from "@/components/Newsletter";
 import { FeedCard } from "@/components/sections/Latest";
 import { getSortedPosts, type BlogPost } from "@/lib/blog";
 import { getExternalPosts, PLATFORMS } from "@/lib/feed";
-import { EBOOKS } from "@/lib/ebooks";
 
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Notes on what I'm building — AI engineering, automation, and Shopify — plus ebooks, written from whatever broke or shipped that week.",
+    "Notes on what I'm building — AI engineering, automation, and Shopify — written from whatever broke or shipped that week.",
   alternates: { canonical: "/writing" },
 };
 
@@ -34,7 +33,7 @@ function Tags({ tags }: { tags: string[] }) {
       {tags.map((tag) => (
         <span
           key={tag}
-          className="rounded-full border border-hairline-strong px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-ink-soft"
+          className="rounded-full border border-bold-line-strong px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-bold-ink-dim"
         >
           {tag}
         </span>
@@ -47,7 +46,7 @@ function Featured({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/writing/${post.slug}`}
-      className="glass-panel group grid overflow-hidden transition-transform duration-500 hover:-translate-y-1 lg:grid-cols-[1.1fr_1fr]"
+      className="group grid overflow-hidden rounded-sm border border-bold-line-strong bg-bold-bg-raised transition-transform duration-300 hover:-translate-y-1 lg:grid-cols-[1.1fr_1fr]"
     >
       <PostCover
         slug={post.slug}
@@ -56,21 +55,17 @@ function Featured({ post }: { post: BlogPost }) {
         className="min-h-[240px] lg:min-h-[400px]"
       />
       <div className="flex flex-col justify-center p-8 sm:p-12">
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-gold">
+        <p className="text-[12.5px] font-semibold uppercase tracking-wide text-bold-lime">
           {formatDate(post.date)} · {post.readTime} read
         </p>
-        <h2 className="mt-4 font-display text-[clamp(1.6rem,3vw,2.3rem)] font-extrabold leading-[1.1] tracking-tight text-ink transition-colors group-hover:text-gold">
+        <h2 className="mt-4 font-sans text-[clamp(1.5rem,3vw,2.1rem)] font-[800] uppercase leading-[1.05] tracking-tight text-bold-ink transition-colors group-hover:text-bold-lime">
           {post.title}
         </h2>
-        <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">
-          {post.excerpt}
-        </p>
+        <p className="mt-4 text-[15px] leading-relaxed text-bold-ink-dim">{post.excerpt}</p>
         <div className="mt-6">
           <Tags tags={post.tags} />
         </div>
-        <span className="mt-8 text-[14px] font-medium text-gold">
-          Read the post →
-        </span>
+        <span className="mt-8 text-[14px] font-semibold text-bold-lime">Read the post →</span>
       </div>
     </Link>
   );
@@ -80,17 +75,17 @@ function PostCard({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/writing/${post.slug}`}
-      className="glass-panel group flex flex-col overflow-hidden transition-transform duration-500 hover:-translate-y-1"
+      className="group flex flex-col overflow-hidden rounded-sm border border-bold-line-strong bg-bold-bg-raised transition-transform duration-300 hover:-translate-y-1"
     >
       <PostCover slug={post.slug} className="aspect-[16/9] w-full" />
       <div className="flex flex-1 flex-col p-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">
+        <p className="text-[11.5px] font-semibold uppercase tracking-wide text-bold-ink-dim">
           {formatDate(post.date)} · {post.readTime}
         </p>
-        <h3 className="mt-3 font-display text-[19px] font-bold leading-snug tracking-tight text-ink transition-colors group-hover:text-gold">
+        <h3 className="mt-3 font-sans text-[18px] font-[800] leading-snug tracking-tight text-bold-ink transition-colors group-hover:text-bold-lime">
           {post.title}
         </h3>
-        <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-ink-soft">
+        <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-bold-ink-dim">
           {post.excerpt}
         </p>
         <div className="mt-auto pt-5">
@@ -108,27 +103,15 @@ export default async function WritingIndex() {
 
   return (
     <>
-      <Navbar />
-      <main className="relative bg-bg pb-24 pt-36 sm:pt-40">
-        <div
-          aria-hidden
-          className="gold-glow pointer-events-none absolute inset-x-0 top-0 h-[420px]"
-        />
+      <Navbar theme="bold" />
+      <main className="relative bg-bold-bg pb-24 pt-40 sm:pt-48">
         <div className={`${WRAP} relative`}>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-gold">
-            Writing
-          </p>
-          <h1
-            className="mt-4 max-w-[18ch] font-display font-extrabold leading-[1.02] tracking-[-0.03em] text-ink"
-            style={{ fontSize: "clamp(2.4rem, 5.6vw, 4.4rem)" }}
-          >
-            What I&rsquo;m building,{" "}
-            <span className="gold-text">written down.</span>
+          <h1 className="max-w-[18ch] font-sans text-[clamp(2.4rem,5.5vw,4.4rem)] font-[900] uppercase leading-[0.98] tracking-tight text-bold-ink">
+            What I&rsquo;m building, <span className="text-bold-signal">written down.</span>
           </h1>
-          <p className="mt-6 max-w-[54ch] text-[16.5px] leading-relaxed text-ink-soft">
+          <p className="mt-6 max-w-[54ch] text-[16.5px] leading-relaxed text-bold-ink-dim">
             No content calendar — I write when something ships, breaks, or
-            teaches me something worth keeping. Longer breakdowns live in the
-            ebooks below.
+            teaches me something worth keeping.
           </p>
 
           {featured && (
@@ -154,10 +137,10 @@ export default async function WritingIndex() {
           <div className="mt-28">
             <div className="flex items-end justify-between gap-6">
               <div>
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-gold">
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-bold-lime">
                   Elsewhere
                 </p>
-                <h2 className="mt-3 font-display text-[clamp(1.8rem,3.6vw,2.6rem)] font-extrabold leading-tight tracking-tight text-ink">
+                <h2 className="mt-3 font-sans text-[clamp(1.8rem,3.6vw,2.6rem)] font-[900] uppercase leading-[1.02] tracking-tight text-bold-ink">
                   Also on Medium
                 </h2>
               </div>
@@ -165,7 +148,7 @@ export default async function WritingIndex() {
                 href={PLATFORMS[3].href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden text-[14px] font-medium text-ink-soft transition-colors hover:text-gold sm:block"
+                className="hidden text-[14px] font-semibold text-bold-ink-dim transition-colors hover:text-bold-lime sm:block"
               >
                 Follow on Medium →
               </a>
@@ -178,56 +161,16 @@ export default async function WritingIndex() {
                   href={PLATFORMS[3].href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-panel col-span-full flex min-h-[160px] items-center justify-center p-8 text-[14px] text-ink-soft transition-colors hover:text-gold"
+                  className="col-span-full flex min-h-[160px] items-center justify-center rounded-sm border border-bold-line-strong bg-bold-bg-raised p-8 text-[14px] text-bold-ink-dim transition-colors hover:text-bold-lime"
                 >
                   Read more on Medium →
                 </a>
               )}
             </div>
           </div>
-
-          {/* ebooks */}
-          <div className="mt-28">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-gold">
-              Ebooks
-            </p>
-            <h2 className="mt-3 font-display text-[clamp(1.8rem,3.6vw,2.6rem)] font-extrabold leading-tight tracking-tight text-ink">
-              Longer breakdowns, <span className="text-ink-soft">worth the read.</span>
-            </h2>
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
-              {EBOOKS.map((book) => (
-                <a
-                  key={book.slug}
-                  href={book.href}
-                  className="glass-panel group flex flex-col p-7 transition-transform duration-500 hover:-translate-y-1"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="font-display text-[19px] font-bold tracking-tight text-ink transition-colors group-hover:text-gold">
-                      {book.title}
-                    </h3>
-                    <span
-                      className="shrink-0 rounded-full px-3 py-1 font-mono text-[11px] font-semibold text-navy-deep"
-                      style={{
-                        background:
-                          "linear-gradient(135deg, #e8c98a, #d4af6a 60%, #a3854f)",
-                      }}
-                    >
-                      {book.price}
-                    </span>
-                  </div>
-                  <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-ink-soft">
-                    {book.description}
-                  </p>
-                  <p className="mt-5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-faint">
-                    {book.pages} pages
-                  </p>
-                </a>
-              ))}
-            </div>
-          </div>
         </div>
       </main>
-      <Footer />
+      <Footer theme="bold" />
     </>
   );
 }

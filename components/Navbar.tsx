@@ -23,19 +23,69 @@ const LINKS = [
 
 const DRAWER_LINKS = [...LINKS, { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }];
 
-function NavLink({ label, href }: { label: string; href: string }) {
+function NavLink({
+  label,
+  href,
+  light,
+  bold,
+}: {
+  label: string;
+  href: string;
+  light: boolean;
+  bold?: boolean;
+}) {
   return (
     <Link
       href={href}
-      className="group relative whitespace-nowrap px-1 py-1 text-[13.5px] font-medium text-ink-soft transition-colors duration-300 hover:text-ink"
+      className={`group relative whitespace-nowrap px-1 py-1 text-[13.5px] font-medium transition-colors duration-300 ${
+        bold
+          ? "text-bold-ink-dim hover:text-bold-ink"
+          : light
+          ? "text-charcoal-soft hover:text-charcoal"
+          : "text-ink-soft hover:text-ink"
+      }`}
     >
       {label}
-      <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100" />
+      <span
+        className={`absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 ${
+          bold ? "bg-bold-lime" : light ? "bg-pine" : "bg-gold"
+        }`}
+      />
     </Link>
   );
 }
 
-function CTAButton({ compact = false }: { compact?: boolean }) {
+function CTAButton({
+  compact = false,
+  light = false,
+  bold = false,
+}: {
+  compact?: boolean;
+  light?: boolean;
+  bold?: boolean;
+}) {
+  if (bold) {
+    return (
+      <Link
+        href="/start"
+        className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-bold-signal px-5 font-semibold text-bold-ink transition-colors hover:bg-bold-signal-soft"
+        style={{ height: compact ? 44 : 38, fontSize: 13.5 }}
+      >
+        Start a project
+      </Link>
+    );
+  }
+  if (light) {
+    return (
+      <Link
+        href="/contact"
+        className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-charcoal px-5 font-medium text-paper transition-colors hover:bg-pine"
+        style={{ height: compact ? 44 : 38, fontSize: 13.5 }}
+      >
+        Book a Call
+      </Link>
+    );
+  }
   return (
     <motion.a
       href="/contact"
@@ -64,7 +114,13 @@ function CTAButton({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export default function Navbar() {
+export default function Navbar({
+  theme = "dark",
+}: {
+  theme?: "dark" | "light" | "bold";
+}) {
+  const light = theme === "light";
+  const bold = theme === "bold";
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { scrollY } = useScroll();
 
@@ -82,11 +138,13 @@ export default function Navbar() {
   const padX = useTransform(p, [0, 1], [32, 18]);
   const gap = useTransform(p, [0, 1], [32, 22]);
 
-  const bgAlpha = useTransform(p, [0, 1], [0, 0.68]);
-  const background = useMotionTemplate`rgba(11,15,26,${bgAlpha})`;
+  const bgRgb = bold ? "13,10,11" : light ? "255,255,255" : "11,15,26";
+  const bgAlpha = useTransform(p, [0, 1], [0, bold ? 0.78 : light ? 0.82 : 0.68]);
+  const background = useMotionTemplate`rgba(${bgRgb},${bgAlpha})`;
 
-  const borderAlpha = useTransform(p, [0, 1], [0, 0.15]);
-  const border = useMotionTemplate`1px solid rgba(255,255,255,${borderAlpha})`;
+  const borderRgb = bold ? "244,243,239" : light ? "26,29,27" : "255,255,255";
+  const borderAlpha = useTransform(p, [0, 1], [0, bold ? 0.1 : light ? 0.08 : 0.15]);
+  const border = useMotionTemplate`1px solid rgba(${borderRgb},${borderAlpha})`;
 
   const blurPx = useTransform<number, number>(
     [p, hoverS],
@@ -94,12 +152,13 @@ export default function Navbar() {
   );
   const backdropFilter = useMotionTemplate`blur(${blurPx}px) saturate(1.4)`;
 
+  const accentRgb = bold ? "163,32,63" : light ? "47,93,82" : "212,175,106";
   const shadow = useTransform(
     p,
     (v) =>
       `0 ${v * 20}px ${30 + v * 20}px -${10 + v * 10}px rgba(0,0,0,${
-        v * 0.5
-      }), 0 0 0 1px rgba(212,175,106,${v * 0.08})`
+        v * (light ? 0.12 : 0.5)
+      }), 0 0 0 1px rgba(${accentRgb},${v * 0.08})`
   );
 
   useEffect(() => {
@@ -137,7 +196,9 @@ export default function Navbar() {
           {/* — logo — */}
           <Link href="/" className="flex shrink-0 items-center">
             <span
-              className="font-display text-[16px] font-bold tracking-tight text-ink"
+              className={`font-display text-[16px] font-bold tracking-tight ${
+                bold ? "text-bold-ink" : light ? "text-charcoal" : "text-ink"
+              }`}
             >
               Kashan Iqbal
             </span>
@@ -150,7 +211,7 @@ export default function Navbar() {
           >
             {LINKS.map((l) => (
               <li key={l.label}>
-                <NavLink {...l} />
+                <NavLink {...l} light={light} bold={bold} />
               </li>
             ))}
           </motion.ul>
@@ -158,7 +219,7 @@ export default function Navbar() {
           {/* — right side — */}
           <div className="flex shrink-0 items-center gap-3">
             <div className="hidden sm:block">
-              <CTAButton />
+              <CTAButton light={light} bold={bold} />
             </div>
 
             {/* hamburger */}
@@ -167,10 +228,12 @@ export default function Navbar() {
               aria-label="Open menu"
               aria-expanded={drawerOpen}
               onClick={() => setDrawerOpen(true)}
-              className="relative flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-white/5 lg:hidden"
+              className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-colors lg:hidden ${
+                light ? "hover:bg-charcoal/5" : "hover:bg-white/5"
+              }`}
             >
-              <span className="absolute h-[1.5px] w-[18px] -translate-y-[3.5px] rounded-full bg-ink" />
-              <span className="absolute h-[1.5px] w-[18px] translate-y-[3.5px] rounded-full bg-ink" />
+              <span className={`absolute h-[1.5px] w-[18px] -translate-y-[3.5px] rounded-full ${light ? "bg-charcoal" : "bg-ink"}`} />
+              <span className={`absolute h-[1.5px] w-[18px] translate-y-[3.5px] rounded-full ${light ? "bg-charcoal" : "bg-ink"}`} />
             </button>
           </div>
         </motion.nav>
@@ -193,20 +256,32 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.5, ease: EASE }}
-              className="fixed inset-y-0 right-0 z-[70] flex w-[86%] max-w-sm flex-col border-l border-hairline bg-surface p-6 lg:hidden"
+              className={`fixed inset-y-0 right-0 z-[70] flex w-[86%] max-w-sm flex-col p-6 lg:hidden ${
+                bold
+                  ? "border-l border-bold-line-strong bg-bold-bg-raised"
+                  : light
+                  ? "border-l border-paper-hairline-strong bg-paper-raised"
+                  : "border-l border-hairline bg-surface"
+              }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-display text-[16px] font-bold tracking-tight text-ink">
+                <span
+                  className={`font-display text-[16px] font-bold tracking-tight ${
+                    bold ? "text-bold-ink" : light ? "text-charcoal" : "text-ink"
+                  }`}
+                >
                   Kashan Iqbal
                 </span>
                 <button
                   type="button"
                   aria-label="Close menu"
                   onClick={() => setDrawerOpen(false)}
-                  className="relative flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-white/5"
+                  className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
+                    light ? "hover:bg-charcoal/5" : "hover:bg-white/5"
+                  }`}
                 >
-                  <span className="absolute h-[1.5px] w-[18px] rotate-45 rounded-full bg-ink" />
-                  <span className="absolute h-[1.5px] w-[18px] -rotate-45 rounded-full bg-ink" />
+                  <span className={`absolute h-[1.5px] w-[18px] rotate-45 rounded-full ${light ? "bg-charcoal" : "bg-ink"}`} />
+                  <span className={`absolute h-[1.5px] w-[18px] -rotate-45 rounded-full ${light ? "bg-charcoal" : "bg-ink"}`} />
                 </button>
               </div>
 
@@ -221,7 +296,13 @@ export default function Navbar() {
                     <Link
                       href={l.href}
                       onClick={() => setDrawerOpen(false)}
-                      className="block rounded-xl px-3 py-3.5 text-[17px] font-medium text-ink transition-colors hover:bg-white/5 hover:text-gold"
+                      className={`block rounded-xl px-3 py-3.5 text-[17px] font-medium transition-colors ${
+                        bold
+                          ? "text-bold-ink hover:bg-white/5 hover:text-bold-lime"
+                          : light
+                          ? "text-charcoal hover:bg-charcoal/5 hover:text-pine"
+                          : "text-ink hover:bg-white/5 hover:text-gold"
+                      }`}
                     >
                       {l.label}
                     </Link>
@@ -230,7 +311,7 @@ export default function Navbar() {
               </ul>
 
               <div className="mt-auto pt-6">
-                <CTAButton compact />
+                <CTAButton compact light={light} bold={bold} />
               </div>
             </motion.div>
           </>

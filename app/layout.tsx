@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Montserrat, Poppins, Geist_Mono } from "next/font/google";
+import { Fraunces, Archivo, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 import CursorHalo from "@/components/CursorHalo";
 import CommandPalette from "@/components/CommandPalette";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  // Variable font: an explicit weight list makes Google return kit URLs that Turbopack can't resolve.
+  style: ["normal", "italic"],
 });
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 const geistMono = Geist_Mono({
@@ -82,7 +83,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070d",
+  themeColor: "#0d0a0b",
   width: "device-width",
   initialScale: 1,
 };
@@ -95,9 +96,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${poppins.variable} ${geistMono.variable}`}
+      className={`${fraunces.variable} ${archivo.variable} ${geistMono.variable}`}
     >
-      <body className="bg-bg text-ink antialiased">
+      <body className="bg-bg text-ink antialiased" suppressHydrationWarning>
         <LenisProvider>
           {children}
           <CursorHalo />

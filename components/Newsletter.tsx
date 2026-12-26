@@ -51,7 +51,7 @@ function Form({ source }: { source: string }) {
             className="animate-in fade-in slide-in-from-bottom-2 flex items-center gap-3 rounded-2xl border border-gold-dim bg-gold-dim/30 px-5 py-4 duration-500"
             role="status"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-navy-deep">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bold-signal text-bold-ink">
               ✓
             </span>
             <p className="text-[14.5px] text-ink">
@@ -94,11 +94,7 @@ function Form({ source }: { source: string }) {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="inline-flex h-12 shrink-0 items-center justify-center rounded-full px-7 text-[14.5px] font-semibold text-navy-deep transition-opacity disabled:opacity-60"
-                style={{
-                  background:
-                    "linear-gradient(135deg, #e8c98a 0%, #d4af6a 60%, #a3854f 100%)",
-                }}
+                className="inline-flex h-12 shrink-0 items-center justify-center rounded-full px-7 text-[14.5px] font-semibold bg-bold-signal text-bold-ink shadow-[0_12px_32px_-12px_rgba(163,32,63,0.8)] transition-[transform,opacity] hover:-translate-y-0.5 disabled:opacity-60"
               >
                 {status === "loading" ? "Subscribing…" : "Subscribe"}
               </button>
@@ -130,17 +126,17 @@ export function NewsletterCard({ source = "site" }: { source?: string }) {
         className="pointer-events-none absolute -right-24 -top-24 -z-10 h-[420px] w-[420px] rounded-full"
         style={{
           background:
-            "radial-gradient(closest-side, rgba(212,175,106,0.20), transparent 70%)",
+            "radial-gradient(closest-side, rgba(163,32,63,0.22), transparent 70%)",
         }}
       />
       <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-gold">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-bold-lime">
             Newsletter
           </p>
-          <h2 className="mt-3 font-display text-[clamp(1.8rem,3.6vw,2.7rem)] font-extrabold leading-[1.05] tracking-tight text-ink">
+          <h2 className="mt-3 text-[clamp(1.8rem,3.6vw,2.7rem)] font-sans font-[900] uppercase leading-[0.98] tracking-tight text-bold-ink">
             Build in public,{" "}
-            <span className="gold-text">straight to your inbox.</span>
+            <span className="text-bold-signal">straight to your inbox.</span>
           </h2>
           <ul className="mt-6 space-y-3">
             {PERKS.map((p) => (
@@ -161,10 +157,10 @@ export function NewsletterCard({ source = "site" }: { source?: string }) {
 export function NewsletterInline({ source = "post" }: { source?: string }) {
   return (
     <aside className="rounded-3xl border border-hairline bg-surface p-7 sm:p-9">
-      <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-gold">
+      <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-bold-lime">
         Enjoyed this?
       </p>
-      <h3 className="mt-2 font-display text-[22px] font-bold leading-snug tracking-tight text-ink">
+      <h3 className="mt-2 font-sans text-[22px] font-[800] leading-snug tracking-tight text-bold-ink">
         Get the next one in your inbox.
       </h3>
       <p className="mt-2 mb-6 max-w-[48ch] text-[14.5px] text-ink-soft">

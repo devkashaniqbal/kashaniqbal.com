@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getGalleryImages } from "@/lib/gallery";
 import { getSortedPosts } from "@/lib/blog";
+import { SERVICES } from "@/lib/services";
+import { CASE_STUDIES } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const galleryImages = getGalleryImages().map(
@@ -14,7 +16,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  const servicePages = SERVICES.map((s) => ({
+    url: `https://kashaniqbal.com/services/${s.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  const caseStudies = CASE_STUDIES.map((c) => ({
+    url: `https://kashaniqbal.com/work/${c.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
   return [
+    ...servicePages,
+    ...caseStudies,
+    {
+      url: "https://kashaniqbal.com/start",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     {
       url: "https://kashaniqbal.com",
       lastModified: new Date(),

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/sections/Footer";
-import PageHeader from "@/components/PageHeader";
-import { BookCTA } from "@/components/sections/HomeSections";
+import { AgencyFinalCTA } from "@/components/sections/Agency";
 import { CASE_STUDIES } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -14,71 +15,88 @@ export const metadata: Metadata = {
 
 const WRAP = "mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-16";
 
+const TILE_BG = [
+  "bg-bold-signal text-bold-ink",
+  "bg-bold-bg-raised text-bold-ink",
+  "bg-bold-plum text-bold-ink",
+  "bg-bold-bg-raised text-bold-ink",
+  "bg-bold-signal text-bold-ink",
+  "bg-bold-bg-raised text-bold-ink",
+];
+
 export default function ProjectsPage() {
   return (
     <>
-      <Navbar />
-      <main className="relative bg-bg">
-        <PageHeader eyebrow="Work" title="Things I&rsquo;ve" accent="shipped.">
-          <p>
-            AI platforms, marketplaces and automation systems — built,
-            launched and run in production.
-          </p>
-        </PageHeader>
+      <Navbar theme="bold" />
+      <main className="relative bg-bold-bg">
+        <section className="relative border-b border-bold-line pb-16 pt-40 sm:pb-20 sm:pt-48">
+          <div className={WRAP}>
+            <h1 className="font-sans text-[clamp(2.4rem,5.5vw,4.4rem)] font-[900] uppercase leading-[0.98] tracking-tight text-bold-ink">
+              Things I&rsquo;ve <span className="text-bold-signal">shipped.</span>
+            </h1>
+            <p className="mt-6 max-w-[58ch] text-[16.5px] leading-relaxed text-bold-ink-dim">
+              AI platforms, marketplaces, and automation systems — built,
+              launched, and run in production.
+            </p>
+          </div>
+        </section>
 
-        <section className="py-20 sm:py-24">
-          <div className={`${WRAP} space-y-8`}>
-            {CASE_STUDIES.map((c) => (
-              <article
-                key={c.name}
-                className="glass-panel group grid overflow-hidden lg:grid-cols-[0.8fr_1.2fr]"
+        <section className="py-20 sm:py-28">
+          <div className={`${WRAP} grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3`}>
+            {CASE_STUDIES.map((c, i) => (
+              <Link
+                key={c.slug}
+                href={`/work/${c.slug}`}
+                className={`group relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-sm border border-bold-line p-7 transition-transform duration-300 hover:-translate-y-1 ${
+                  c.image ? "text-bold-ink" : TILE_BG[i % TILE_BG.length]
+                }`}
               >
-                {/* metric */}
-                <div className="relative isolate flex flex-col justify-between overflow-hidden border-b border-hairline p-8 sm:p-10 lg:border-b-0 lg:border-r">
-                  <div
-                    aria-hidden
-                    className="gold-glow pointer-events-none absolute inset-0 -z-10 opacity-60 transition-opacity duration-500 group-hover:opacity-100"
-                  />
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-ink-soft">
-                    {c.index} · {c.category}
-                  </p>
-                  <div className="mt-16 lg:mt-24">
-                    <p className="gold-text font-display text-[clamp(3.2rem,6vw,5rem)] font-extrabold leading-none tracking-tight">
-                      {c.metric}
-                    </p>
-                    <p className="mt-3 max-w-[24ch] text-[14px] leading-snug text-ink-soft">
-                      {c.metricLabel}
-                    </p>
-                  </div>
+                {c.image && (
+                  <>
+                    <Image
+                      src={c.image}
+                      alt={c.name}
+                      fill
+                      className="object-cover object-top opacity-80 transition-opacity duration-300 group-hover:opacity-55"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-bold-bg via-bold-bg/55 to-bold-bg/10" />
+                  </>
+                )}
+
+                <div className="relative flex items-start justify-between">
+                  <span className="text-[12.5px] font-semibold uppercase tracking-wide opacity-70">
+                    {c.category}
+                  </span>
+                  <span className="text-[12.5px] font-semibold opacity-50">{c.index}</span>
                 </div>
 
-                {/* detail */}
-                <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-14">
-                  <h2 className="font-display text-[clamp(1.7rem,3vw,2.4rem)] font-extrabold tracking-tight text-ink">
+                <div className="relative">
+                  <p className="font-sans text-[24px] font-[800] uppercase leading-[1.02] tracking-tight">
                     {c.name}
-                  </h2>
-                  <p className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-ink-soft">
-                    {c.description}
                   </p>
-                  <ul className="mt-8 flex flex-wrap gap-2">
-                    {c.stack.map((s) => (
+                  <p className="mt-3 text-[13.5px] leading-relaxed opacity-80">{c.description}</p>
+                  <p className="mt-4 text-[14px] font-semibold">
+                    {c.metric} <span className="font-normal opacity-70">{c.metricLabel}</span>
+                  </p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {c.stack.slice(0, 3).map((s) => (
                       <li
                         key={s}
-                        className="rounded-full border border-hairline-strong px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-soft"
+                        className="rounded-full border border-current/30 px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-wide opacity-70"
                       >
                         {s}
                       </li>
                     ))}
                   </ul>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </section>
 
-        <BookCTA />
+        <AgencyFinalCTA />
       </main>
-      <Footer />
+      <Footer theme="bold" />
     </>
   );
 }

@@ -12,7 +12,7 @@ export default function ReadingProgress() {
   return (
     <motion.div
       aria-hidden
-      className="fixed inset-x-0 top-0 z-[80] h-[3px] origin-left bg-gradient-to-r from-gold-soft via-gold to-[#e8c98a]"
+      className="fixed inset-x-0 top-0 z-[80] h-[3px] origin-left bg-gradient-to-r from-bold-signal via-bold-signal-soft to-bold-lime"
       style={{ scaleX }}
     />
   );

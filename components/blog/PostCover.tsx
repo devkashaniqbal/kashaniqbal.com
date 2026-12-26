@@ -35,7 +35,7 @@ export default function PostCover({
       <div
         className="absolute inset-0"
         style={{
-          background: `radial-gradient(60% 70% at ${x}% ${y}%, rgba(212,175,106,0.42), transparent 70%), radial-gradient(70% 80% at ${x2}% ${y2}%, rgba(38,58,130,0.85), transparent 72%)`,
+          background: `radial-gradient(60% 70% at ${x}% ${y}%, rgba(240,106,140,0.28), transparent 70%), radial-gradient(70% 80% at ${x2}% ${y2}%, rgba(163,32,63,0.75), transparent 72%)`,
         }}
       />
       <div
